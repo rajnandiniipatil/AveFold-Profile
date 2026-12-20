@@ -46,14 +46,19 @@ This project presents a personal developer profile card for **Rajnandini Patil**
 
 ## Screenshots
 
-### Application Interface & Features
+### Desktop & Mobile Interface Views
 
 | Upper Card / Overview | Lower Card / Interactive Controls |
 | :---: | :---: |
 | ![Desktop Light Mode](screenshots/desktop-light-overview.jpeg)<br>**Desktop Light Mode** — Header, Cover, Avatar, Bio & Skills | ![Desktop Light Mode - Connect and Footer](screenshots/desktop-light-connect.jpeg)<br>**Desktop Light Mode** — Connect Links, Copy Email & Footer |
 | ![Desktop Dark Mode](screenshots/desktop-dark-overview.jpeg)<br>**Desktop Dark Mode** — Header, Cover, Avatar, Bio & Skills | ![Desktop Dark Mode - Connect and Footer](screenshots/desktop-dark-connect.jpeg)<br>**Desktop Dark Mode** — Connect Links, Copy Email & Footer |
 | ![Mobile Responsive View](screenshots/mobile-responsive-overview.jpeg)<br>**Mobile Responsive View (`400×554`)** — Header, Avatar & Bio | ![Mobile Responsive View - Connect and Footer](screenshots/mobile-responsive-connect.jpeg)<br>**Mobile Responsive View (`400×554`)** — Skills, Connect & Stacked Email |
-| ![Additional Functional Feature - Copy Email](screenshots/additional-feature-copy-email.jpeg)<br>**Additional Functional Feature** — Copy Email Confirmation Notice | **Copy Email Feature Highlights**<br>• Copies `rajnandinipatil928@gmail.com` in one click<br>• Uses `navigator.clipboard` with `execCommand` fallback<br>• Displays `"Email copied to clipboard."` live notice (`aria-live="polite"`) |
+
+### Additional Functional Feature
+
+| Copy Email with Clipboard Confirmation |
+| :---: |
+| ![Additional Functional Feature - Copy Email](screenshots/additional-feature-copy-email.jpeg)<br>**Additional Functional Feature** — One-click `Copy email` (`navigator.clipboard` + `execCommand` fallback) displaying `"Email copied to clipboard."` (`aria-live="polite"`) |
 
 ### Final Test Verification
 
