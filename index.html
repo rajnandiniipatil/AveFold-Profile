@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rajnandini Patil — aspiring software engineer and final-year computer science student.">
+  <title>Rajnandini Patil | Personal Profile</title>
+  <script>
+    // Apply the saved theme before the page is painted.
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('profile-theme') === 'dark' ? 'dark' : 'light';
+    } catch (_) { /* Storage may be unavailable in private contexts. */ }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f1f3f8; --surface: #fff; --text: #17233b; --muted: #54647b;
+      --line: #dce3ee; --accent: #315bd6; --soft: #eaf0ff; --header: #182b50;
+      --shadow: 0 24px 70px #243c681a;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101624; --surface: #192235; --text: #edf2ff; --muted: #b1bfd7;
+      --line: #34425a; --accent: #a0b8ff; --soft: #253759; --header: #182b50;
+      --shadow: 0 24px 70px #0005;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .25s, color .25s;
+    }
+    button, a { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .page { width: min(100% - 40px, 840px); margin: 0 auto; padding: 48px 0 32px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: -.04em; font-size: 21px; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--header); color: #fff; }
+    .theme-button, .copy-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 650; }
+    .theme-button:hover, .copy-button:hover { border-color: var(--accent); color: var(--accent); }
+    .card { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); transition: background .25s, border-color .25s; }
+    .cover { height: 155px; position: relative; overflow: hidden; background: linear-gradient(115deg, #152544, #29477c 65%, #3562a1); }
+    .cover::before, .cover::after { content: ""; position: absolute; width: 480px; height: 480px; border: 1px solid #ffffff24; border-radius: 50%; right: -90px; top: -310px; box-shadow: 0 0 0 24px #ffffff08, 0 0 0 48px #ffffff08, 0 0 0 72px #ffffff08; }
+    .cover::after { width: 300px; height: 300px; top: -220px; right: 240px; }
+    .cover-label { position: absolute; top: 24px; left: 32px; color: #d5e3ff; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .content { padding: 0 36px 34px; }
+    .avatar { position: relative; margin-top: -52px; width: 104px; height: 104px; display: grid; place-items: center; border: 5px solid var(--surface); border-radius: 50%; background: linear-gradient(145deg, #3763d8, #203b82); box-shadow: 0 5px 14px #1a347b30; color: #fff; font-size: 34px; font-weight: 750; letter-spacing: -.06em; }
+    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; letter-spacing: -.055em; margin: 17px 0 7px; }
+    .role { color: var(--accent); font-weight: 700; font-size: 19px; margin: 0 0 10px; }
+    .location { display: flex; align-items: center; gap: 7px; color: var(--muted); margin: 0; font-size: 15px; }
+    .location svg { width: 17px; height: 17px; }
+    .intro { color: var(--muted); font-size: 16px; line-height: 1.75; max-width: 680px; margin: 23px 0 0; }
+    .section { border-top: 1px solid var(--line); margin-top: 25px; padding-top: 22px; }
+    h2 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 750; }
+    .skills, .contacts { display: flex; flex-wrap: wrap; gap: 10px; }
+    .badge { background: var(--soft); color: var(--accent); border: 1px solid var(--line); padding: 8px 15px; border-radius: 9px; font-size: 14px; font-weight: 700; }
+    .contact-link { display: inline-flex; align-items: center; gap: 9px; color: var(--text); text-decoration: none; border: 1px solid var(--line); padding: 10px 14px; border-radius: 12px; font-weight: 650; font-size: 14px; transition: transform .18s, border-color .18s, color .18s; }
+    .contact-link:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+    .contact-link svg { width: 19px; height: 19px; }
+    .email-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .email-address { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+    .copy-button { padding: 8px 12px; }
+    .copy-button svg { width: 16px; height: 16px; }
+    .notice { min-height: 20px; margin: 8px 0 0; font-size: 13px; color: var(--accent); }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 24px, 840px); padding-top: 22px; }
+      .cover { height: 120px; }
+      .cover-label { left: 20px; top: 18px; }
+      .content { padding: 0 20px 20px; }
+      .avatar { width: 88px; height: 88px; margin-top: -44px; font-size: 29px; }
+      .card { border-radius: 20px; }
+      .contact-link { padding: 9px 11px; }
+      .email-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="toolbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span>AveFold</div>
+      <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+        <svg id="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        <svg id="sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </header>
+    <article class="card" aria-labelledby="profile-name">
+      <div class="cover" aria-hidden="true"><span class="cover-label">Personal profile</span></div>
+      <div class="content">
+        <div class="avatar" aria-label="Initials RP" role="img">RP</div>
+        <h1 id="profile-name">Rajnandini Patil</h1>
+        <p class="role">Aspiring Software Engineer</p>
+        <p class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Kolhapur, Maharashtra, India</p>
+        <p class="intro">I’m a final-year B.Tech Computer Science student passionate about building thoughtful software and growing my skills in backend development and modern web applications.</p>
+        <section class="section" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical skills</h2>
+          <div class="skills"><span class="badge">Java</span><span class="badge">Spring Boot</span><span class="badge">React</span></div>
+        </section>
+        <section class="section" aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Connect</h2>
+          <div class="contacts">
+            <a class="contact-link" href="mailto:rajnandinipatil928@gmail.com" aria-label="Email Rajnandini Patil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email</a>
+            <a class="contact-link" href="https://github.com/rajnandiniipatil" target="_blank" rel="noopener noreferrer" aria-label="Rajnandini Patil on GitHub (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.5-1.3-1.24-1.65-1.24-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.73 1.17 1.73 1.17 1.01 1.74 2.66 1.24 3.3.95.1-.73.4-1.24.72-1.52-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.16A10.7 10.7 0 0 1 12 6.13c.95 0 1.91.13 2.8.38 2.13-1.45 3.07-1.16 3.07-1.16.62 1.55.23 2.7.12 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.27-5.14 5.55.41.35.77 1.03.77 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>GitHub</a>
+            <a class="contact-link" href="https://www.linkedin.com/in/rajnandini-patil-/" target="_blank" rel="noopener noreferrer" aria-label="Rajnandini Patil on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17C2.7 2 2 2.7 2 3.5v17c0 .8.7 1.5 1.5 1.5h17c.8 0 1.5-.7 1.5-1.5v-17c0-.8-.7-1.5-1.5-1.5ZM8 19H5V9.5h3V19ZM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5V19h-3V9.5h2.9v1.3h.1a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.6 2 3.6 4.5V19Z"/></svg>LinkedIn</a>
+          </div>
+          <div class="email-row">
+            <span class="email-address">rajnandinipatil928@gmail.com</span>
+            <button class="copy-button" id="copy-email" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>Copy email</button>
+          </div>
+          <p class="notice" id="copy-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </article>
+    <footer>AveFold · Software Engineer Practical Assignment</footer>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    function updateThemeControl() {
+      const dark = root.dataset.theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      document.getElementById('theme-label').textContent = dark ? 'Light mode' : 'Dark mode';
+      document.getElementById('moon').toggleAttribute('hidden', dark);
+      document.getElementById('sun').toggleAttribute('hidden', !dark);
+    }
+    toggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch (_) { /* Theme still works without storage. */ }
+      updateThemeControl();
+    });
+    updateThemeControl();
+
+    const status = document.getElementById('copy-status');
+    let noticeTimer;
+    async function copyEmail() {
+      const email = 'rajnandinipatil928@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (_) {
+        // Some browsers restrict the Clipboard API for local files.
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        try {
+          if (!document.execCommand('copy')) throw new Error('Copy unavailable');
+        } finally {
+          field.remove();
+          document.getElementById('copy-email').focus();
+        }
+      }
+    }
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      clearTimeout(noticeTimer);
+      try {
+        await copyEmail();
+        status.textContent = 'Email copied to clipboard.';
+      } catch (_) {
+        status.textContent = 'Unable to copy. Please select and copy the email address above.';
+      }
+      noticeTimer = setTimeout(() => { status.textContent = ''; }, 5000);
+    });
+  </script>
+</body>
+</html>
